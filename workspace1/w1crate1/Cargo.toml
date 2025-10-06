@@ -1,0 +1,9 @@
+[package]
+name = "w1crate1"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+crate1 = { path = "../../crate1" }
+w1crate2 = { path = "../w1crate2" }
+w2crate1 = { path = "../../third_party/otherproject/workspace2/w2crate1" }

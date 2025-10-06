@@ -1,0 +1,18 @@
+bazel_dep(name = "rules_rust", version = "0.65.0")
+
+crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
+crate.from_cargo(
+    name = "crates_crate1",
+    cargo_lockfile = "//crate1:Cargo.lock",
+    manifests = ["//crate1:Cargo.toml"],
+)
+crate.from_cargo(
+    name = "crates_workspace1",
+    cargo_lockfile = "//workspace1:Cargo.lock",
+    manifests = ["//workspace1:Cargo.toml"],
+)
+use_repo(
+    crate,
+    "crates_crate1",
+    "crates_workspace1",
+)
